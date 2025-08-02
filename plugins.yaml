@@ -3,9 +3,6 @@
 
 plugins:
   [
-  #absubmit,       # Lets you submit acoustic analysis results to the AcousticBrainz server.
-                   # ToDo: install the extractor binary from https://acousticbrainz.org/download
-  acousticbrainz,  # Gets acoustic-analysis information from the AcousticBrainz project.
   badfiles,        # ToDo. Adds a beet bad command to check for missing and corrupt files.
   bandcamp,        # Beetcamp. Use bandcamp as an autotagger source for eg. artwork and lyrics.
   bucket,          # Groups your files into buckets folders representing ranges.

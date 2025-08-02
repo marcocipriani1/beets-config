@@ -3,7 +3,7 @@
 include:                     # A list of extra configuration files to include.
                              # IMPORTANT: Most configurations doesn't seem to work in external files, so leave them here.
   - local.yaml               # Edit paths to your needs.
-  - secrets.yaml             # Secret strings (REDUCTED) like usernames and passwords. Add this file to git.ignore.
+  - secrets.yaml             # Secret strings (REDACTED) like usernames and passwords. Add this file to git.ignore.
   - plugins.yaml             # Activate/deactivate plugins here.
 
 original_date: yes           # Use the original date for the release.
@@ -109,56 +109,6 @@ importadded:
 ###################################################################################################
 
 
-# AcousticBrainz ##################################################################################
-
-absubmit:                    # The absubmit plugin lets you submit acoustic analysis results to the AcousticBrainz server.
-  auto: yes                  # Analyze every file on import. Otherwise, you need to use the beet absubmit command explicitly. Default: no
-  force: no                  # Analyze items and submit of AcousticBrainz data even for tracks that already have it. Default: no.
-  pretend: no                # Do not analyze and submit of AcousticBrainz data but print out the items which would be processed. Default: no.
-  
-
-acoustid:
-  apikey: REDACTED           # Command: beet submit
-
-chroma:                      # Turning on fingerprinting can increase the accuracy of the autotagger - especially on files with very poor metadata.
-                             # The Acoustid plugin extends the autotagger to use acoustic fingerprinting to find information for arbitrary audio.
-                             # Install that plugin if you’re willing to spend a little more CPU power to get tags for unidentified albums.
-                             # (But be aware that it does slow down the process.)
-  auto: yes                  # Fingerprint-based autotagging.
-
-acousticbrainz:              # The acousticbrainz plugin gets acoustic-analysis information from the AcousticBrainz project.
-  auto: yes                  # Enable AcousticBrainz during beet import. Default: yes.
-  force: yes                 # Download AcousticBrainz data even for tracks that already have it. Default: no.
-  tags:                      # Which tags from the list above to set on your files. Default: [] (all).
-    [                        # As far as I know, the following tags couldn't be read by Roon.
-    average_loudness,
-    bpm,                     # ToDo: Mostly zero.
-    chords_changes_rate,
-    chords_key,
-    chords_number_rate,
-    chords_scale,
-    danceable,
-    gender,
-    genre_rosamerica,
-    initial_key,             # This is a built-in beets field, which can also be provided by Key Finder Plugin.
-    key_strength,
-    mood_acoustic,
-    mood_aggressive,
-    mood_electronic,
-    mood_happy,
-    mood_party,
-    mood_relaxed,
-    mood_sad,
-    moods_mirex,
-    rhythm,
-    timbre,
-    tonal,
-    voice_instrumental
-    ]
-
-###################################################################################################
-
-
 # MusicBrainz #####################################################################################
 
 musicbrainz:
@@ -177,7 +127,7 @@ musicbrainz:
 match:
   preferred:
     media: ['Digital Media|File', 'Digital Media'] # Priorize digital media.
-    countries: ['DE', 'XW', 'US', 'GB|UK']
+    countries: ['IT', 'XW', 'US', 'GB|UK']
 
   strong_rec_thresh: 0.75    # Reflects the distance threshold below which beets will make a “strong recommendation” that the metadata be used.
                              # Strong recommendations are accepted automatically (except in “timid” mode),
